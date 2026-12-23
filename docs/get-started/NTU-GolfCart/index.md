@@ -14,7 +14,7 @@ The other example designs open with two radar charts scored against the
 [Metrics Page](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/metrics/).
 This page has none yet: the scores will be added once they have been reviewed.
 
-![The NTU golf cart, June 2026: VLP-32C LiDAR on the roof rack, Seyond Falcon LiDAR and ZED X stereo camera on the front mount, equipment boxes behind the seat](images/ntu-golfcart.webp)
+![The NTU golf cart, June 2026: VLP-32C LiDAR on the roof rack, Seyond Falcon LiDAR and ZED X stereo camera on the front mount, equipment boxes behind the seat](images/ntu-golfcart.webp){ width="420" }
 
 # Who should read
 
@@ -39,7 +39,7 @@ NEWSLab, National Taiwan University.
 
 # Targeted Use Cases
 
-![The cart on an NTU campus road, August 2026, with its safety driver](images/ntu-golfcart-campus.webp)
+![The cart on an NTU campus road, August 2026, with its safety driver](images/ntu-golfcart-campus.webp){ width="520" }
 
 - **Indoor loop in a parking basement.** A clockwise loop around the Ming-Da building's
   basement level, at 5 km/h and 3 km/h through a narrow lane, with no GNSS. The first
