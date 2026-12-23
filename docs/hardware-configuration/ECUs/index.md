@@ -14,7 +14,7 @@ The page lists the ECUs being tested for LSA, which can meet the computation cap
     Orin, with perception off.
 
     A second computer brings a network link into the system. Give each computer its own DDS
-    domain and bridge only the topics that must cross: on the cart, one shared domain filled the
-    100 Mbit/s link with LiDAR data the other side never asked for
+    domain and bridge only the topics that must cross: on the cart, one shared domain sent LiDAR
+    data across the link that the other side never asked for, enough to fill a 100 Mbit/s link
     ([System Architecture](../../get-started/NTU-GolfCart/index.md#system-architecture)).
 
