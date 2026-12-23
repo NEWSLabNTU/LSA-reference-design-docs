@@ -120,6 +120,7 @@ the LAN: today the vehicle commands and reports, and the ZED's IMU
 ([how the two computers work together](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4f031bf/docs/multi-machine.md)).
 The main computer serves the time to the vehicle computer over the LAN (chrony).
 
+{% raw %}
 ```mermaid
 flowchart TB
   subgraph MAIN["main computer: Advantech AFE-R750 (Jetson AGX Orin)"]
@@ -171,6 +172,7 @@ flowchart TB
   class VCU hw
   class MAIN,VEH box
 ```
+{% endraw %}
 
 Slanted boxes are sensors, rounded boxes are software, hexagons are the link bridges, and the
 double-edged box is the vehicle's own controller. The dashed box feeds the planners empty
