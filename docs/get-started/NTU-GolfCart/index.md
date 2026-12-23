@@ -122,38 +122,41 @@ The main computer serves the time to the vehicle computer over the LAN (chrony).
 
 {% raw %}
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 60, "rankSpacing": 50}}}%%
 flowchart TB
-  subgraph MAIN["main computer: Advantech AFE-R750 (Jetson AGX Orin)"]
+  subgraph SENS["sensors"]
+    CAM[/"3 GMSL cameras"/]
     VLP[/"Velodyne VLP-32C"/]
     FAL[/"Seyond Falcon"/]
     GNSS[/"u-blox ZED-F9P<br/>RTK over NTRIP"/]
-    CAM[/"3 GMSL cameras"/]
+    ZED[/"ZED X camera + IMU"/]
+  end
+  subgraph MAIN["main computer: Advantech AFE-R750 (Jetson AGX Orin)"]
+    REC("recorder")
+    PS("perception stand-ins<br/>empty grid + cloud")
     SEN("sensing<br/>preprocess + concatenate")
     LOC("localization<br/>NDT + EKF")
-    PS("perception stand-ins<br/>empty grid + cloud")
     PLN("planning")
     CTL("control")
-    REC("recorder")
     B1{{"link bridge"}}
   end
   subgraph VEH["vehicle computer: Jetson AGX Orin developer kit"]
-    ZED[/"ZED X camera + IMU"/]
     ZD("ZED X driver")
     B2{{"link bridge"}}
     VI("vehicle interface")
   end
   VCU[["Turing Drive VCU<br/>motor, steering, brake"]]
 
+  CAM --> REC
   VLP --> SEN
   FAL --> SEN
   SEN --> LOC
   GNSS -->|initial pose| LOC
-  CAM --> REC
   LOC --> PLN --> CTL
   PS -.-> PLN
   CTL -->|commands| B1
   B1 -->|"velocity, IMU"| LOC
-  B1 <==>|"LAN, link domain"| B2
+  B2 <==>|"LAN, link domain"| B1
   ZED --> ZD -->|IMU| B2
   B2 --> VI
   VI -->|status| B2
@@ -165,16 +168,18 @@ flowchart TB
   classDef bridge fill:#fff3e0,stroke:#ef6c00,color:#e65100
   classDef hw fill:#eceff1,stroke:#455a64,color:#263238
   classDef box fill:none,stroke:#90a4ae
+  classDef group fill:none,stroke:#90caf9,stroke-dasharray:6 4
   class VLP,FAL,GNSS,CAM,ZED sensor
   class SEN,LOC,PLN,CTL,REC,ZD,VI node
   class PS stub
   class B1,B2 bridge
   class VCU hw
   class MAIN,VEH box
+  class SENS group
 ```
 {% endraw %}
 
-Slanted boxes are sensors, rounded boxes are software, hexagons are the link bridges, and the
+Slanted boxes are sensors, grouped in the dashed outline; rounded boxes are software, hexagons are the link bridges, and the
 double-edged box is the vehicle's own controller. The dashed box feeds the planners empty
 perception output. Cameras are recorded but not used while perception is off.
 
