@@ -39,7 +39,7 @@ Balanced configuration for outdoor paved environments with pedestrian interactio
 
 **ODD Coverage:** LSA-CAM-0001 to 0040 (normal driving through intersections)
 
-**Real World Examples:** [TalTech iseAuto](find-your-reference-design.md#taltech-iseauto), [NC A&T Aggie Auto](find-your-reference-design.md#nc-at-aggie-auto), [NTU Golf Cart](find-your-reference-design.md#ntu-golf-cart)
+**Real World Examples:** [TalTech iseAuto](find-your-reference-design.md#taltech-iseauto), [NC A&T Aggie Auto](find-your-reference-design.md#nc-at-aggie-auto), [NTU Golf Cart](find-your-reference-design.md#ntu-golf-cart) (supervised research prototype, perception off)
 
 For detailed ECU specifications, see [ARM-based ECUs](../hardware-configuration/ECUs/ARM/index.md).
 

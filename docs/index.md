@@ -37,11 +37,6 @@ These Autoware-based projects demonstrate LSA deployments you can learn from:
 | **iseAuto** | TalTech (Estonia) | Campus shuttle | [Project](https://autolab.taltech.ee/portfolio/iseauto/) \| [Autoware Foundation](https://autoware.org/autowareio/taltech/) |
 | **Aggie Auto** | NC A&T State University | Campus shuttle | [Project](https://www.aggieauto.com/about) \| [Case Study](https://autonomoustuff.com/products/case-studies/nc-a-and-t-state-university-autonomous-gem-shuttles) |
 
-#### Field Deployments
-
-| Project | Organization | Type | Links |
-|---------|--------------|------|-------|
-| **NTU Golf Cart** | National Taiwan University | Campus utility cart, supervised | [Details](./get-started/NTU-GolfCart/index.md) \| [Project](https://github.com/NEWSLabNTU/2026-ntu-lsa) |
 
 #### Development Platforms
 
@@ -50,6 +45,7 @@ These Autoware-based projects demonstrate LSA deployments you can learn from:
 | **Go-Kart** | 1/3 | Algorithm development | [Details](./get-started/GoKart/index.md) \| [Project](https://go-kart-upenn.readthedocs.io/) |
 | **RoboRacer** | 1/10 | Education, racing | [Details](./get-started/RoboRacer/index.md) \| [RoboRacer Portal](https://roboracer.ai/) |
 | **AutoSDV** | Small | Home projects | [Details](./get-started/AutoSDV/index.md) \| [AutoSDV Book](https://newslabntu.github.io/autosdv-book/) |
+| **NTU Golf Cart** | Full size | Campus research prototype, supervised | [Details](./get-started/NTU-GolfCart/index.md) \| [Project](https://github.com/NEWSLabNTU/2026-ntu-lsa) |
 
 ### Next Steps
 

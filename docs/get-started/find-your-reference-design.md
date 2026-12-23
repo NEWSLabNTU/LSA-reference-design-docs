@@ -124,23 +124,23 @@ Micro self-driving vehicles deployed in Taiwan for passenger transport and cargo
 
 #### NTU Golf Cart
 
-A full-size electric cart driving supervised autonomous routes at National Taiwan University, indoors and on campus.
+A full-size electric cart adapted at National Taiwan University as a research prototype for supervised autonomous driving, indoors and on campus roads.
 
 | Aspect | Details |
 |--------|---------|
 | **Platform** | Production electric cart, Turing Drive drive-by-wire VCU over CAN |
 | **Sensors** | Velodyne VLP-32C and Seyond Falcon LiDARs, 3 GMSL cameras, ZED X stereo camera, u-blox ZED-F9P RTK GNSS |
 | **Computing** | Two NVIDIA Jetson AGX Orin (Advantech AFE-R750 and a developer kit) |
-| **Status** | Supervised driving: safety driver aboard, perception off by default |
+| **Status** | Research prototype: supervised driving with a safety driver, perception off |
 
 **Software Stack:**
 
 | Component | Details |
 |-----------|---------|
-| **Autoware** | Autoware 1.5.0 from Debian packages ([autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo)) |
+| **Autoware** | Autoware from Debian packages ([autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo), community packages, not released by the Foundation) |
 | **Localization** | CUDA NDT; seeded by RTK GNSS outdoors, by a retroreflective board indoors |
 
-**Highlights:** Two computers with separate DDS domains and a topic bridge; tested on a twin of the campus in Isaac Sim (the twin also exists for CARLA); every drive recorded for replay.
+**Highlights:** Two computers with separate DDS domains and a topic bridge; LiDAR localization started from a retroreflective board where there is no GNSS; every drive recorded for replay.
 
 **Links:** [Reference design](./NTU-GolfCart/index.md) | [Project repository](https://github.com/NEWSLabNTU/2026-ntu-lsa)
 
@@ -268,6 +268,7 @@ For detailed documentation on specific platforms:
 - [RoboRacer](./RoboRacer/) - Racing robots using Autoware
 - [Go-Kart](./GoKart/) - EV Go-Kart using Autoware
 - [AutoSDV](./AutoSDV/) - Home-buildable platform
+- [NTU Golf Cart](./NTU-GolfCart/) - Full-size campus research prototype, supervised
 - [KWT LSV (PDF)](../KWT_LSV/Kingway_LSV_introduction_ENG_0729AWF_v1.pdf) - Micro self-driving vehicles by KingWayTek
 - [System Configuration](../system-configuration/index.md) - Hardware and software components for LSA vehicles
 
