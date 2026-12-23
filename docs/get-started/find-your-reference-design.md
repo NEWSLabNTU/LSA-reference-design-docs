@@ -122,6 +122,28 @@ Micro self-driving vehicles deployed in Taiwan for passenger transport and cargo
 
 **Links:** [KingWayTek](https://www.kingwaytek.com/eng/index.html) | [Self-Driving Solutions](http://smartdriving.kingwaytek.com/en/index.html) | [Introduction (PDF)](../KWT_LSV/Kingway_LSV_introduction_ENG_0729AWF_v1.pdf)
 
+#### NTU Golf Cart
+
+A full-size electric cart driving supervised autonomous routes at National Taiwan University, indoors and on campus.
+
+| Aspect | Details |
+|--------|---------|
+| **Platform** | Production electric cart, Turing Drive drive-by-wire VCU over CAN |
+| **Sensors** | Velodyne VLP-32C and Seyond Falcon LiDARs, 3 GMSL cameras, ZED X stereo camera, u-blox ZED-F9P RTK GNSS |
+| **Computing** | Two NVIDIA Jetson AGX Orin (Advantech AFE-R750 and a developer kit) |
+| **Status** | Supervised driving: safety driver aboard, perception off by default |
+
+**Software Stack:**
+
+| Component | Details |
+|-----------|---------|
+| **Autoware** | Autoware 1.5.0 from Debian packages ([autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo)) |
+| **Localization** | CUDA NDT; seeded by RTK GNSS outdoors, by a retroreflective board indoors |
+
+**Highlights:** Two computers with separate DDS domains and a topic bridge; tested on a twin of the campus in CARLA and Isaac Sim; every drive recorded and replayable.
+
+**Links:** [Reference design](./NTU-GolfCart/index.md) | [Project repository](https://github.com/NEWSLabNTU/2026-ntu-lsa)
+
 ---
 
 ### Development Platforms

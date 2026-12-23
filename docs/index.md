@@ -37,6 +37,12 @@ These Autoware-based projects demonstrate LSA deployments you can learn from:
 | **iseAuto** | TalTech (Estonia) | Campus shuttle | [Project](https://autolab.taltech.ee/portfolio/iseauto/) \| [Autoware Foundation](https://autoware.org/autowareio/taltech/) |
 | **Aggie Auto** | NC A&T State University | Campus shuttle | [Project](https://www.aggieauto.com/about) \| [Case Study](https://autonomoustuff.com/products/case-studies/nc-a-and-t-state-university-autonomous-gem-shuttles) |
 
+#### Field Deployments
+
+| Project | Organization | Type | Links |
+|---------|--------------|------|-------|
+| **NTU Golf Cart** | National Taiwan University | Campus utility cart, supervised | [Details](./get-started/NTU-GolfCart/index.md) \| [Project](https://github.com/NEWSLabNTU/2026-ntu-lsa) |
+
 #### Development Platforms
 
 | Platform | Scale | Best For | Documentation |
