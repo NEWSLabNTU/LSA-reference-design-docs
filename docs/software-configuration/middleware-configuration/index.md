@@ -12,12 +12,12 @@ ROS 2 supports multiple middleware implementations (RMW). While DDS is default, 
 !!! example "Field example: NTU golf cart"
 
     The [NTU golf cart](../../get-started/NTU-GolfCart/index.md) runs CycloneDDS across two
-    computers on a 1 Gbit/s link. With both in one domain on the LAN, its LiDAR clouds were
-    multicast onto the wire, because each had two readers on the first computer: in a simulation
-    with the real stack and the link limited to 100 Mbit/s, it ran at that ceiling, 12.1 MB/s,
-    with nothing on the far side subscribed. Each computer now keeps its own domain on the loopback interface, and a bridge
+    computers on one LAN. With both in one domain on the LAN, its LiDAR clouds were multicast
+    onto the wire, because each had two readers on the first computer: in a simulation with the
+    real stack they filled the link, with nothing on the far side subscribed. Each computer now
+    keeps its own domain on the loopback interface, and a bridge
     copies a short list of topics through a third domain on the LAN; measured on the vehicle on
-    2026-09-22, the link then carried 1.2 Mbit/s in the worst second
+    2026-09-22, only those topics then crossed
     ([measurements](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/research/system/domain-split-link-pressure.md)).
     Whatever the middleware, decide what crosses the wire instead of letting discovery decide.
 

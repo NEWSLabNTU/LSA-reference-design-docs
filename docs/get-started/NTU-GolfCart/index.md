@@ -81,7 +81,7 @@ before any unsupervised use.
 
 # System Architecture
 
-Two computers on one 1 Gbit/s LAN. The master runs Autoware and most sensors; the orin
+Two computers on one LAN. The master runs Autoware and most sensors; the orin
 runs the ZED X camera and the CAN vehicle interface. Each runs its ROS 2 stack in its own
 DDS domain bound to the loopback interface, and a bridge node on each side copies only
 the listed topics across a third domain on the LAN.
@@ -112,9 +112,9 @@ flowchart LR
 The split was a measured fix, not a style choice. With both machines in one DDS domain on
 the LAN, the master's LiDAR clouds were multicast onto the wire because each had two
 readers on the master (the preprocessor and the recorder): in a simulation with the real
-stack and the link limited to 100 Mbit/s, the master-to-orin direction ran at that ceiling,
-12.1 MB/s, with the orin subscribed to none of it. After the split, measured on the vehicle
-on 2026-09-22 with both machines up, the link carried 1.2 Mbit/s in the worst second
+stack, they filled the link with the orin subscribed to none of it. After the split,
+measured on the vehicle on 2026-09-22 with both machines up, only the bridged topics
+crossed: the ZED IMU and its transform, and the camera information
 ([measurements](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/research/system/domain-split-link-pressure.md)).
 If the link drops, commands stop and the vehicle interface brakes after 500 ms.
 
