@@ -185,28 +185,12 @@ starts the stack on both.
 
 # Lessons Learned
 
-The things that cost the most time, and what to do instead.
-
-- **Check what the VCU really sends.** After a vendor firmware update the speed report
-  changed from km/h to m/s, and our reading came out 3.5-3.8 times too low against NDT
-  (2026-11-09). Compare every vehicle signal against an independent measurement on the
-  bus, and again after every vendor update
-  ([notes](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/research/system/vcu-speed-report.md)).
-- **Know your steering limits on both sides.** The cart steers 30 degrees left but stops
-  at about 22 degrees right, and the indoor loop is all right turns. Measure both sides and
-  plan with the smaller one.
-- **Do not trust steering feedback you have not seen move.** The VCU's steering report
-  reads zero for every left angle, so Autoware's lateral controller has no feedback on that
-  side. Check each vehicle report through its whole range before tuning control on it.
-- **Keep the speed floor below every lane limit.** A minimum speed above a lane's limit
-  made the cart speed up to the floor, get a braking command, coast, and repeat: stop-and-go
-  surging. Lowering the floor below the slowest lane removed it (2026-11-10).
-- **NDT needs wheel speed.** Without the vehicle's velocity the EKF has no motion
-  estimate and NDT drifts, so the vehicle interface must run, and the VCU be powered,
-  whenever localization is being judged, also when only recording.
-- **Give each computer its own DDS domain and bridge only what must cross.** See System
-  Architecture: one shared domain on a 100 Mbit/s link filled it with data nobody on the
-  far side had asked for.
-- **Check ceiling clearance indoors.** A board hanging from the ceiling at 2.15 m in the
-  basement was missed by an obstacle band that stopped at 2.0 m; the lanes were refitted
-  around it.
+- **Verify the vehicle's interface yourself.** Units, signs and ranges of the drive-by-wire
+  signals can differ from the documentation and can change with a vendor update. Check each
+  one against an independent measurement before relying on it.
+- **Measure the vehicle's real limits.** Steering, speed and braking limits are rarely
+  symmetric or as specified; configure Autoware with what you measured.
+- **Plan the network between computers.** With more than one computer, decide which data
+  crosses the link instead of letting the middleware decide.
+- **Rehearse in simulation, then record every drive.** Simulation catches map and planning
+  errors at a desk; recordings let you test each change against real drives.
