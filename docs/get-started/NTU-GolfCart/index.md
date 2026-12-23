@@ -29,7 +29,7 @@ This page has none yet: the scores will be added once they have been reviewed.
 
 Anyone building a full-size, low-speed autonomous vehicle for a campus, a park or a
 private site who wants to see one whole build: what was chosen, how the parts fit
-together, what was measured, and what went wrong on the way.
+together, and what was measured.
 
 # References and Resources
 
@@ -189,15 +189,3 @@ starts the stack on both.
 - **A written procedure for each supervised run**: roles, checks before the drive, the
   order of engaging, how to stop
   ([control testing guide](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/guides/control_testing.md)).
-
-# Lessons Learned
-
-- **Verify the vehicle's interface yourself.** Units, signs and ranges of the drive-by-wire
-  signals can differ from the documentation and can change with a vendor update. Check each
-  one against an independent measurement before relying on it.
-- **Measure the vehicle's real limits.** Steering, speed and braking limits are rarely
-  symmetric or as specified; configure Autoware with what you measured.
-- **Plan the network between computers.** With more than one computer, decide which data
-  crosses the link instead of letting the middleware decide.
-- **Rehearse in simulation, then record every drive.** Simulation catches map and planning
-  errors at a desk; recordings let you test each change against real drives.
