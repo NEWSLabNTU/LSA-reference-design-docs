@@ -140,7 +140,7 @@ A full-size electric cart driving supervised autonomous routes at National Taiwa
 | **Autoware** | Autoware 1.5.0 from Debian packages ([autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo)) |
 | **Localization** | CUDA NDT; seeded by RTK GNSS outdoors, by a retroreflective board indoors |
 
-**Highlights:** Two computers with separate DDS domains and a topic bridge; tested on a twin of the campus in CARLA and Isaac Sim; every drive recorded and replayable.
+**Highlights:** Two computers with separate DDS domains and a topic bridge; tested on a twin of the campus in CARLA and Isaac Sim; every drive recorded for replay.
 
 **Links:** [Reference design](./NTU-GolfCart/index.md) | [Project repository](https://github.com/NEWSLabNTU/2026-ntu-lsa)
 

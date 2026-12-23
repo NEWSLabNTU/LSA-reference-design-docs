@@ -31,7 +31,7 @@ actuators are not in the loop.
 
 One source, two simulators. The twin starts from a mobile mapping scan of the campus and
 the Autoware maps of its routes. One set of processing stages turns these into the
-twin's artefacts, and each simulator gets its own export of that set: a
+twin's artifacts, and each simulator gets its own export of that set: a
 map for [CARLA](https://carla.org/) 0.9.16 and a world for
 [NVIDIA Isaac Sim](https://developer.nvidia.com/isaac/sim). Neither world is converted from
 the other, so a route that passes in one simulator and fails in the other points at the
@@ -48,9 +48,9 @@ passenger car. Then the golf cart itself took the car's place in Isaac Sim:
 - **Its own Autoware launch**, the one the vehicle runs, with the drivers off and the
   simulator's clock.
 
-On the first route, with Autoware initialising itself from the simulated GNSS and no one at
+On the first route, with Autoware initializing itself from the simulated GNSS and no one at
 the keyboard, the cart drove to its goal in 65.8 s and stopped 0.76 m from it (November 2026,
-[record](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/roadmaps/10-isaac-twin-demo.md)).
+[record](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/roadmaps/10-isaac-twin-demo.md)).
 One script brings up Isaac Sim, the bridge, the cart's Autoware and RViz, and runs a free
 drive, a route or a scenario
 ([guide](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/guides/isaac_twin_demo.md)).

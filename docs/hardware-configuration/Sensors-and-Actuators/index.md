@@ -14,9 +14,10 @@ Another page on [Autoware Document](https://autowarefoundation.github.io/autowar
 
     - **Velodyne VLP-32C** on the roof is the localization LiDAR, matched against the point cloud
       map by NDT.
-    - **Seyond Falcon** at the front is recorded but not yet used by Autoware's preprocessing: its
-      points carry no per-point time in the format the distortion corrector expects. Check a
-      LiDAR's point format against Autoware's before you buy it.
+    - **Seyond Falcon** at the front joins the combined cloud raw, without motion correction.
+      Autoware's distortion corrector needs a time on every point in its own point format; the
+      Falcon's driver had to be changed to give one (2026-09-11). Check a LiDAR driver's point
+      format against Autoware's before you buy it.
     - **Stereolabs ZED X** gives stereo video and the IMU Autoware uses; **three TIER IV GMSL
       cameras** are recorded for perception later.
     - **u-blox ZED-F9P** with RTK corrections over NTRIP seeds localization outdoors. Indoors,

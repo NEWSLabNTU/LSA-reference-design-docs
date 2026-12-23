@@ -43,7 +43,7 @@ NEWSLab, National Taiwan University.
 - **Indoor loop in a parking basement.** A clockwise loop around the Ming-Da building's
   basement level, at 5 km/h and 3 km/h through a narrow lane, with no GNSS. The first
   complete supervised autonomous lap was driven on 2026-11-10.
-- **Outdoor campus routes.** Routes on NTU campus roads, initialised from RTK GNSS.
+- **Outdoor campus routes.** Routes on NTU campus roads, initialized from RTK GNSS.
   Supervised outdoor runs started in November 2026.
 
 # ODD
@@ -125,7 +125,7 @@ If the link drops, commands stop and the vehicle interface brakes after 500 ms.
 | Sensor | Role on the cart |
 |---|---|
 | Velodyne VLP-32C, roof | the localization LiDAR: preprocessed and matched against the point cloud map by NDT |
-| Seyond Falcon, front | forward LiDAR, recorded and concatenated; not yet preprocessed (its points carry no per-point time in the format Autoware expects) |
+| Seyond Falcon, front | forward LiDAR, recorded and joined into the combined cloud raw, without motion correction; its driver gives each point a time since 2026-09-11, so adding it to preprocessing is a launch change |
 | 3 TIER IV GMSL cameras (left, right, rear) | recorded as JPEG; for perception later |
 | Stereolabs ZED X, front | stereo video recorded as H.264; its built-in IMU is the IMU Autoware uses |
 | u-blox ZED-F9P | GNSS, with RTK corrections over NTRIP; seeds localization outdoors |
@@ -156,15 +156,15 @@ starts the stack on both.
   ([cuda_ndt_matcher](https://github.com/NEWSLabNTU/cuda_ndt_matcher)). On a Jetson AGX Orin,
   on Autoware's sample map and bag, it took 30.7 ms per scan against 47.0 ms for Autoware's
   own NDT, and its trajectory stayed within 3.1 cm RMSE of Autoware's (2026-08-30,
-  [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/handover/2026-08-30-cuda-ndt-on-orin.md)).
+  [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/handover/2026-08-30-cuda-ndt-on-orin.md)).
   Point cloud preprocessing runs on the GPU too.
 - **Initialization.** Outdoors from RTK GNSS. Indoors, where there is no GNSS, from a
   retroreflective board on a wall: a detector finds it in the LiDAR's intensity channel and
   gives NDT its first pose
-  ([design](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/roadmaps/7-reflective-board-cold-start.md)).
+  ([design](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/roadmaps/7-reflective-board-cold-start.md)).
 - **Planning for a slow cart.** A planning preset turns off the modules a 5 km/h cart on
   private lanes does not need (avoidance, lane change, crosswalk, traffic lights,
-  reversing manoeuvres) and widens the stop margins.
+  reversing maneuvers) and widens the stop margins.
 - **Vehicle interface.** Written for this VCU in Rust, generated from the vendor's CAN
   database. It brakes when commands stop for 500 ms.
 
@@ -195,8 +195,8 @@ The things that cost the most time, and what to do instead.
   at about 22 degrees right, and the indoor loop is all right turns. Measure both sides and
   plan with the smaller one.
 - **Do not trust steering feedback you have not seen move.** The VCU's steering report
-  reads zero for every left angle, so the lateral controller has no feedback there; the
-  straight lane was driven with commands kept small until the vendor fixes it.
+  reads zero for every left angle, so Autoware's lateral controller has no feedback on that
+  side. Check each vehicle report through its whole range before tuning control on it.
 - **Keep the speed floor below every lane limit.** A minimum speed above a lane's limit
   made the cart speed up to the floor, get a braking command, coast, and repeat: stop-and-go
   surging. Lowering the floor below the slowest lane removed it (2026-11-10).
