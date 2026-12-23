@@ -14,7 +14,16 @@ The other example designs open with two radar charts scored against the
 [Metrics Page](https://autowarefoundation.github.io/autoware-documentation/main/reference-design/metrics/).
 This page has none yet: the scores will be added once they have been reviewed.
 
-![The NTU golf cart, June 2026: VLP-32C LiDAR on the roof rack, Seyond Falcon LiDAR and ZED X stereo camera on the front mount, equipment boxes behind the seat](images/ntu-golfcart.webp){ width="420" }
+<div style="display: flex; gap: 0.8em; align-items: flex-start;">
+  <figure style="flex: 1424 1 0; min-width: 0; margin: 0;">
+    <img src="images/ntu-golfcart.webp" alt="The NTU golf cart, June 2026: VLP-32C LiDAR on the roof rack, Seyond Falcon LiDAR and ZED X stereo camera on the front mount, equipment boxes behind the seat" style="width: 100%;">
+    <figcaption>Parked, June 2026: VLP-32C on the roof rack; Seyond Falcon and ZED X on the front mount</figcaption>
+  </figure>
+  <figure style="flex: 1880 1 0; min-width: 0; margin: 0;">
+    <img src="images/ntu-golfcart-campus.webp" alt="The cart on an NTU campus road, August 2026, with its safety driver" style="width: 100%;">
+    <figcaption>On an NTU campus road, August 2026, with its safety driver</figcaption>
+  </figure>
+</div>
 
 # Who should read
 
@@ -38,8 +47,6 @@ together, what was measured, and what went wrong on the way.
 NEWSLab, National Taiwan University.
 
 # Targeted Use Cases
-
-![The cart on an NTU campus road, August 2026, with its safety driver](images/ntu-golfcart-campus.webp){ width="520" }
 
 - **Indoor loop in a parking basement.** A clockwise loop around the Ming-Da building's
   basement level, at 5 km/h and 3 km/h through a narrow lane, with no GNSS. The first
