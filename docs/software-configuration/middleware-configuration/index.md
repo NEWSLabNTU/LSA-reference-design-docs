@@ -9,6 +9,18 @@ ROS 2 supports multiple middleware implementations (RMW). While DDS is default, 
 - Cyclone DDS (lightweight)
 - RTI Connext (commercial)
 
+!!! example "Field example: NTU golf cart"
+
+    The [NTU golf cart](../../get-started/NTU-GolfCart/index.md) runs CycloneDDS across two
+    computers on a 100 Mbit/s link. With both in one domain on the LAN, its LiDAR clouds were
+    multicast onto the wire, because each had two readers on the first computer: in a simulation
+    with the real stack the link ran at its ceiling, 12.1 MB/s, with nothing on the far side
+    subscribed. Each computer now keeps its own domain on the loopback interface, and a bridge
+    copies a short list of topics through a third domain on the LAN; measured on the vehicle on
+    2026-09-22, the link then carried 1.2 Mbit/s in the worst second
+    ([measurements](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/research/system/domain-split-link-pressure.md)).
+    Whatever the middleware, decide what crosses the wire instead of letting discovery decide.
+
 ### Zenoh (Recommended for LSA)
 Tier 1 middleware optimized for autonomous vehicles with:
 - Better wireless/cellular performance
