@@ -12,8 +12,8 @@ Another page on [Autoware Document](https://autowarefoundation.github.io/autowar
 
     On the [NTU golf cart](../../get-started/NTU-GolfCart/index.md):
 
-    - **Velodyne VLP-32C** on the roof is the localization LiDAR, matched against the point cloud
-      map by NDT.
+    - **Velodyne VLP-32C** on the roof is the main localization LiDAR. It is preprocessed and
+      joined with the Falcon's points into the combined cloud that NDT matches against the map.
     - **Seyond Falcon** at the front joins the combined cloud raw, without motion correction.
       Autoware's distortion corrector needs a time on every point in its own point format; the
       Falcon's driver had to be changed to give one (2026-09-11). Check a LiDAR driver's point

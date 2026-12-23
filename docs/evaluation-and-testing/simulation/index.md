@@ -42,9 +42,10 @@ passenger car. Then the golf cart itself took the car's place in Isaac Sim:
 
 - **Its body**, a low-poly model from photos of the cart, sized to its vehicle description.
 - **Its sensor rig**, at the poses in the cart's calibration: the VLP-32C as an RTX LiDAR
-  with the VLP-32C's channel elevations, the Seyond Falcon as a solid-state pattern, the
-  ZED X and its IMU, and the u-blox receiver as an RTK fix. Topic names are those of the
-  real drivers.
+  with the VLP-32C's channel elevations, the Seyond Falcon as a solid-state pattern, an
+  IMU in the simulated body, and the u-blox receiver as a fixed RTK solution. Topic names are
+  those of the real drivers. The ZED X camera is left out for now: at its full resolution it
+  slowed the simulation to a tenth of real time.
 - **Its own Autoware launch**, the one the vehicle runs, with the drivers off and the
   simulator's clock.
 

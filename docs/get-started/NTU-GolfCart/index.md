@@ -124,7 +124,7 @@ If the link drops, commands stop and the vehicle interface brakes after 500 ms.
 
 | Sensor | Role on the cart |
 |---|---|
-| Velodyne VLP-32C, roof | the localization LiDAR: preprocessed and matched against the point cloud map by NDT |
+| Velodyne VLP-32C, roof | the main localization LiDAR: preprocessed (cropped, motion-corrected, filtered), then joined with the Falcon's points into the combined cloud NDT matches against the map |
 | Seyond Falcon, front | forward LiDAR, recorded and joined into the combined cloud raw, without motion correction; its driver gives each point a time since 2026-09-11, so adding it to preprocessing is a launch change |
 | 3 TIER IV GMSL cameras (left, right, rear) | recorded as JPEG; for perception later |
 | Stereolabs ZED X, front | stereo video recorded as H.264; its built-in IMU is the IMU Autoware uses |
@@ -152,7 +152,8 @@ starts the stack on both.
 - **Launch.** One launch package wraps Autoware's own launch files and selects sensors,
   maps and presets through launch arguments. A drive is started from a per-site argument
   file (the indoor loop, the outdoor route), so nobody types a long command at the cart.
-- **Localization.** NDT on the VLP-32C with a CUDA implementation of the scan matcher
+- **Localization.** NDT on the combined LiDAR cloud (the VLP-32C preprocessed, the Falcon
+  raw) with a CUDA implementation of the scan matcher
   ([cuda_ndt_matcher](https://github.com/NEWSLabNTU/cuda_ndt_matcher)). On a Jetson AGX Orin,
   on Autoware's sample map and bag, it took 30.7 ms per scan against 47.0 ms for Autoware's
   own NDT, and its trajectory stayed within 3.1 cm RMSE of Autoware's (2026-08-30,
