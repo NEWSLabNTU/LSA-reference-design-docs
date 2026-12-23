@@ -18,8 +18,6 @@
       2026-11-10, holding the lane speed limits (5 km/h, 3 km/h in a narrow lane), with a safety
       driver aboard and perception off.
 
-    Before the vehicle, the routes run in simulation: see [Testing in a digital twin](simulation/index.md).
-
 
 ## Expected Performance Metrics for ARM-based ECUs
 

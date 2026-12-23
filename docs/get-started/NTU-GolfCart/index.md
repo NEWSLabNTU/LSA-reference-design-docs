@@ -32,7 +32,6 @@ together, what was measured, and what went wrong on the way.
   [autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo)
 - CUDA NDT scan matcher:
   [cuda_ndt_matcher](https://github.com/NEWSLabNTU/cuda_ndt_matcher)
-- Simulation on a twin of the campus: [Testing in a digital twin](../../evaluation-and-testing/simulation/index.md)
 
 # Contributors
 
@@ -174,7 +173,6 @@ starts the stack on both.
 - **Simulation first.** Each route has a planning-simulator setup, used to rehearse it
   before the cart drives it, and the cart's own Autoware drives a twin of the NTU campus in
   Isaac Sim.
-  See [Testing in a digital twin](../../evaluation-and-testing/simulation/index.md).
 - **Record every drive.** Each session records the raw sensor data, the vehicle's reports
   and commands, the CAN bus and the network on both computers under one ID. A recording is
   replayed through the current software to test a change against a real drive
