@@ -92,13 +92,9 @@ Supervised. Every autonomous run has two people:
 - **An operator** at the main computer, who starts the software, engages Autoware and
   watches its state.
 
-!!! warning "Perception is off"
-
-    Autoware's planners are fed an empty occupancy grid and an empty obstacle cloud, so the
-    cart does not stop for people or objects by itself: the safety driver is the obstacle
-    detector. This keeps start-up fast while localization, planning and control are brought
-    up. It makes the vehicle unfit for any unsupervised use; turning perception on would be
-    necessary but far from sufficient for that, and no unsupervised use is planned.
+Perception is off: Autoware's planners get an empty occupancy grid and an empty obstacle
+cloud, so the cart does not stop for people or objects by itself. The safety driver is the
+obstacle detector, which is why no run is unsupervised.
 
 ## Stopping
 
@@ -125,27 +121,60 @@ the LAN: today the vehicle commands and reports, and the ZED's IMU
 The main computer serves the time to the vehicle computer over the LAN (chrony).
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph MAIN["main computer: Advantech AFE-R750 (Jetson AGX Orin)"]
-    AW["Autoware: localization, planning, control"]
-    B1["link bridge"]
+    VLP[/"Velodyne VLP-32C"/]
+    FAL[/"Seyond Falcon"/]
+    GNSS[/"u-blox ZED-F9P<br/>RTK over NTRIP"/]
+    CAM[/"3 GMSL cameras"/]
+    SEN("sensing<br/>preprocess + concatenate")
+    LOC("localization<br/>NDT + EKF")
+    PS("perception stand-ins<br/>empty grid + cloud")
+    PLN("planning")
+    CTL("control")
+    REC("recorder")
+    B1{{"link bridge"}}
   end
   subgraph VEH["vehicle computer: Jetson AGX Orin developer kit"]
-    VI["vehicle interface (CAN)"]
-    ZD["ZED X driver"]
-    B2["link bridge"]
+    ZED[/"ZED X camera + IMU"/]
+    ZD("ZED X driver")
+    B2{{"link bridge"}}
+    VI("vehicle interface")
   end
-  VLP["Velodyne VLP-32C"] --> AW
-  FAL["Seyond Falcon"] --> AW
-  CAM["3 GMSL cameras"] --> AW
-  GNSS["u-blox ZED-F9P + NTRIP"] --> AW
-  AW <--> B1
-  B1 <-->|"LAN, link domain: commands, vehicle status, ZED IMU"| B2
-  B2 <--> VI
-  B2 <--> ZD
-  ZED["ZED X camera + IMU"] --> ZD
-  VI <-->|"CAN 500 kbit/s"| VCU["Turing Drive VCU: motor, steering, brake"]
+  VCU[["Turing Drive VCU<br/>motor, steering, brake"]]
+
+  VLP --> SEN
+  FAL --> SEN
+  SEN --> LOC
+  GNSS -->|initial pose| LOC
+  CAM --> REC
+  LOC --> PLN --> CTL
+  PS -.-> PLN
+  CTL -->|commands| B1
+  B1 -->|"velocity, IMU"| LOC
+  B1 <==>|"LAN, link domain"| B2
+  ZED --> ZD -->|IMU| B2
+  B2 --> VI
+  VI -->|status| B2
+  VI <-->|"CAN 500 kbit/s"| VCU
+
+  classDef sensor fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef node fill:#f1f8e9,stroke:#558b2f,color:#1b5e20
+  classDef stub fill:#fafafa,stroke:#9e9e9e,stroke-dasharray:4 3,color:#616161
+  classDef bridge fill:#fff3e0,stroke:#ef6c00,color:#e65100
+  classDef hw fill:#eceff1,stroke:#455a64,color:#263238
+  classDef box fill:none,stroke:#90a4ae
+  class VLP,FAL,GNSS,CAM,ZED sensor
+  class SEN,LOC,PLN,CTL,REC,ZD,VI node
+  class PS stub
+  class B1,B2 bridge
+  class VCU hw
+  class MAIN,VEH box
 ```
+
+Slanted boxes are sensors, rounded boxes are software, hexagons are the link bridges, and the
+double-edged box is the vehicle's own controller. The dashed box feeds the planners empty
+perception output. Cameras are recorded but not used while perception is off.
 
 The domain split came from a measurement. With both computers in one DDS domain on the LAN,
 the main computer's LiDAR clouds went onto the network whether or not the other side
