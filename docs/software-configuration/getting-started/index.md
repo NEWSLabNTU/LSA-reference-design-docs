@@ -49,18 +49,6 @@ Choose between two deployment approaches:
 1. **Native Installation** - Direct installation on the host system
 2. **Containerized Deployment** (Recommended) - Using Docker for isolation and reproducibility
 
-!!! example "Field example: NTU golf cart"
-
-    A third option is Autoware as Debian packages, installed with apt.
-    [autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo), maintained by NEWSLab
-    at National Taiwan University and not an Autoware Foundation release, is a local APT
-    repository of Autoware (1.5.0 to 2.1.0) for Ubuntu 22.04 on x86_64, arm64 servers and
-    JetPack 6.2, with GPU-free builds, installed under `/opt/autoware/<version>` so versions
-    can sit side by side. The [NTU golf cart](../../get-started/NTU-GolfCart/index.md) installs
-    Autoware 1.5.0 this way on both its Jetson computers and builds only its own packages (launch,
-    sensor kit, vehicle interface) from source.
-
-
 ## System Preparation
 
 ### 1. Install Essential Packages

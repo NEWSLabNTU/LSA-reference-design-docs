@@ -148,24 +148,25 @@ The vehicle's own wheel speed, from the VCU, feeds the EKF with the IMU's yaw ra
 | Jetson AGX Orin developer kit (JetPack 6.2) | orin: the ZED X and the CAN vehicle interface |
 
 Both run Ubuntu 22.04 and ROS 2 Humble, and hold the same repository: one command
-starts the stack on both.
+starts the stack on both. With perception off, the whole Autoware stack, including CUDA
+point cloud preprocessing and the CUDA NDT scan matcher, runs on the Advantech's Orin.
 
 # Software Configuration
 
 - **Autoware 1.5.0 from Debian packages.** Autoware is installed with apt from
   [autoware-localrepo](https://github.com/NEWSLabNTU/autoware-localrepo), a local APT
-  repository of Autoware built for Ubuntu 22.04 on x86_64, arm64 servers and JetPack 6.2.
-  Only the vehicle's own packages are built from source: the launch files, the sensor kit,
-  the vehicle description and interface, and a few drivers.
+  repository of Autoware (1.5.0 to 2.1.0) for Ubuntu 22.04 on x86_64, arm64 servers and
+  JetPack 6.2, with GPU-free builds. It is maintained by NEWSLab, not released by the
+  Autoware Foundation. Each version installs under `/opt/autoware/<version>`, so versions
+  can sit side by side. Only the vehicle's own packages are built from source: the launch
+  files, the sensor kit, the vehicle description and interface, and a few drivers.
 - **Launch.** One launch package wraps Autoware's own launch files and selects sensors,
   maps and presets through launch arguments. A drive is started from a per-site argument
   file (the indoor loop, the outdoor route), so nobody types a long command at the cart.
 - **Localization.** NDT on the combined LiDAR cloud (the VLP-32C preprocessed, the Falcon
   raw) with a CUDA implementation of the scan matcher
-  ([cuda_ndt_matcher](https://github.com/NEWSLabNTU/cuda_ndt_matcher)). On a Jetson AGX Orin,
-  on Autoware's sample map and bag, it took 30.7 ms per scan against 47.0 ms for Autoware's
-  own NDT, and its trajectory stayed within 3.1 cm RMSE of Autoware's (2026-08-30,
-  [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/handover/2026-08-30-cuda-ndt-on-orin.md)).
+  ([cuda_ndt_matcher](https://github.com/NEWSLabNTU/cuda_ndt_matcher)); its timing is under
+  [Results](#results).
   Point cloud preprocessing runs on the GPU too.
 - **Initialization.** Outdoors from RTK GNSS. Indoors, where there is no GNSS, from a
   retroreflective board on a wall: a detector finds it in the LiDAR's intensity channel and
@@ -189,3 +190,17 @@ starts the stack on both.
 - **A written procedure for each supervised run**: roles, checks before the drive, the
   order of engaging, how to stop
   ([control testing guide](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/main/docs/guides/control_testing.md)).
+
+## Results
+
+- **Localization speed.** On a Jetson AGX Orin, on Autoware's sample map and bag, the CUDA
+  NDT scan matcher took 30.7 ms per scan against 47.0 ms for Autoware's NDT, with the two
+  trajectories 3.1 cm RMSE apart (2026-08-30,
+  [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/handover/2026-08-30-cuda-ndt-on-orin.md)).
+- **Preprocessing on the GPU** did not cost accuracy: replaying a campus drive of about
+  600 m on an x86_64 desktop, the NDT pose scattered 0.035 m (95th percentile) with CUDA
+  preprocessing against 0.038 m on the CPU (2026-08-30,
+  [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/handover/2026-08-30-cuda-pipeline-to-orin.md)).
+- **Driving.** The first complete supervised autonomous lap of the indoor loop was driven on
+  2026-11-10, holding the lane speed limits (5 km/h, 3 km/h in a narrow lane), with a safety
+  driver aboard and perception off.

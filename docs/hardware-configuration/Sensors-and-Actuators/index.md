@@ -8,22 +8,6 @@ For software configuration of these sensors, see the [Sensor Configuration Guide
 
 Another page on [Autoware Document](https://autowarefoundation.github.io/autoware-documentation/main/reference-hw/lidars/) lists the sensors and actuators being used for other use scenarios.
 
-!!! example "Field example: NTU golf cart"
-
-    On the [NTU golf cart](../../get-started/NTU-GolfCart/index.md):
-
-    - **Velodyne VLP-32C** on the roof is the main localization LiDAR. It is preprocessed and
-      joined with the Falcon's points into the combined cloud that NDT matches against the map.
-    - **Seyond Falcon** at the front joins the combined cloud raw, without motion correction.
-      Autoware's distortion corrector needs a time on every point in its own point format; the
-      Falcon's driver had to be changed to give one (2026-09-11). Check a LiDAR driver's point
-      format against Autoware's before you buy it.
-    - **Stereolabs ZED X** gives stereo video and the IMU Autoware uses; **three TIER IV GMSL
-      cameras** are recorded for perception later.
-    - **u-blox ZED-F9P** with RTK corrections over NTRIP seeds localization outdoors. Indoors,
-      without GNSS, a retroreflective board on a wall does that job.
-    - The vehicle's own wheel speed is a sensor too: without it NDT drifts.
-
 ## **Velodyne 3D LIDAR Sensors**
 
 ![lidar-velodyne.png](images/lidar-velodyne.png)

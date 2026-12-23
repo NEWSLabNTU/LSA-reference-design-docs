@@ -30,9 +30,10 @@
     "kbit",
     "localrepo",
     "NTRIP",
-    "scensim",
     "Seyond",
     "Stereolabs",
-    "figcaption"
+    "figcaption",
+    "taltech",
+    "iseauto"
   ]
 }

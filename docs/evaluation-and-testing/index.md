@@ -2,23 +2,6 @@
 
 (To be completed)
 
-!!! example "Field example: NTU golf cart"
-
-    From the [NTU golf cart](../get-started/NTU-GolfCart/index.md):
-
-    - **Localization.** On a Jetson AGX Orin, on Autoware's sample map and bag, the CUDA NDT scan matcher took 30.7 ms
-      per scan against 47.0 ms for Autoware's NDT, with the two trajectories 3.1 cm RMSE apart
-      (2026-08-30,
-      [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/handover/2026-08-30-cuda-ndt-on-orin.md)).
-    - **Preprocessing on the GPU** did not cost accuracy: replaying a campus drive of about
-      600 m on an x86_64 desktop, the NDT pose scattered 0.035 m (95th percentile) with CUDA
-      preprocessing against 0.038 m on the CPU (2026-08-30,
-      [measurement](https://github.com/NEWSLabNTU/2026-ntu-lsa/blob/4d453de/docs/handover/2026-08-30-cuda-pipeline-to-orin.md)).
-    - **Driving.** The first complete supervised autonomous lap of the indoor loop was driven on
-      2026-11-10, holding the lane speed limits (5 km/h, 3 km/h in a narrow lane), with a safety
-      driver aboard and perception off.
-
-
 ## Expected Performance Metrics for ARM-based ECUs
 
 | Component | AGX Orin | Xavier | Orin Nano |
